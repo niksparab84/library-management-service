@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -73,6 +74,7 @@ public class BookServiceImpl implements BookService {
      * Assumption: The Book class has been defined with appropriate fields and methods.
      */
     @Override
+    @Transactional
     public Book createBook(Book book) {
         List<Book> existingBooks = bookRepository.findByIsbn(book.getIsbn());
         if (!existingBooks.isEmpty()) {

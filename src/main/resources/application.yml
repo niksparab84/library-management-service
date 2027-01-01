@@ -15,3 +15,22 @@ spring:
     show-sql: true
     hibernate:
       ddl-auto: update
+
+management:
+  info:
+    env:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+      show-components: always
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Library Management Service
+    version: 1.0.0
